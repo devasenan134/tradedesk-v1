@@ -1,0 +1,19 @@
+# Throwaway Postgres and Redis for running the test suite locally:
+#   docker compose -f compose.test.yml up -d
+#   TEST_REDIS_URL=redis://localhost:56379/0 uv run pytest
+services:
+  postgres-test:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: tradedesk
+      POSTGRES_PASSWORD: tradedesk
+      POSTGRES_DB: tradedesk_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+
+  redis-test:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:56379:6379"
